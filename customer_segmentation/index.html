@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Segmentation Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">KINETREXA • DATA ANALYTICS INTERNSHIP</p>
+    <h1>Customer Segmentation Analysis</h1>
+    <p class="subtitle">RFM-based segmentation for targeted retention and marketing decisions.</p>
+  </div>
+  <span class="badge">TASK 2</span>
+</header>
+<main>
+<section class="panel filters">
+  <button id="refreshBtn">Recalculate Segments</button>
+  <span id="status">Loading dataset…</span>
+</section>
+<section class="kpis">
+  <div class="kpi"><span>Customers</span><strong id="customersKpi">—</strong></div>
+  <div class="kpi"><span>Champions</span><strong id="championsKpi">—</strong></div>
+  <div class="kpi"><span>Avg Monetary Value</span><strong id="monetaryKpi">—</strong></div>
+  <div class="kpi"><span>Avg Recency (days)</span><strong id="recencyKpi">—</strong></div>
+</section>
+<section class="grid two">
+ <article class="panel chart-card"><h2>Customer Segments</h2><canvas id="segmentChart"></canvas></article>
+ <article class="panel chart-card"><h2>Recency vs Monetary Value</h2><canvas id="scatterChart"></canvas></article>
+</section>
+<section class="panel">
+ <h2>Top Customers by Monetary Value</h2>
+ <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Segment</th><th>Recency</th><th>Frequency</th><th>Monetary</th><th>RFM</th></tr></thead><tbody id="customerTable"></tbody></table></div>
+</section>
+<section class="grid two">
+ <article class="panel"><h2>Segment Definitions</h2><ul class="checks">
+ <li><b>Champions:</b> high recency, frequency and monetary scores.</li>
+ <li><b>Loyal:</b> frequent purchasers with good recency.</li>
+ <li><b>Potential Loyalists:</b> recent customers with developing purchase frequency.</li>
+ <li><b>Recent Customers:</b> recent buyers who need nurturing.</li>
+ <li><b>At Risk:</b> older customers who historically purchased frequently.</li>
+ <li><b>Need Attention:</b> remaining customers who need targeted reactivation.</li>
+ </ul></article>
+ <article class="panel"><h2>Marketing Recommendations</h2><ul id="recommendations" class="insights"></ul></article>
+</section>
+</main>
+<footer>RFM = Recency + Frequency + Monetary Value • Source: Sample Superstore dataset.</footer>
+<script src="customers.js"></script>
+</body>
+</html>
